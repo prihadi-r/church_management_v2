@@ -32,6 +32,8 @@ Rilis dikirim sebagai image Docker; nomor versi mengikuti modul Odoo.
 - Administrator yang menjalankan `init.sh` otomatis mendapat grup
   **Church Management → Full Access**.
 - `scripts/init.sh` idempoten: instalasi dilewati jika modul sudah terpasang.
+- **Lisensi diperjelas** — penggunaan non-komersial tetap gratis; penggunaan
+  komersial dan setiap modifikasi kini memerlukan izin tertulis pemilik.
 
 ### Security
 - Container berjalan sebagai user `odoo` (non-root).

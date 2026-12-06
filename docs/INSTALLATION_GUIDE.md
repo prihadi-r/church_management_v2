@@ -313,4 +313,4 @@ sebuah tema website Odoo 18 terpisah yang bergantung hanya pada `website`.
 
 ## 12. Lisensi
 
-Modul dirilis dengan **lisensi khusus** — **bebas digunakan** dan **bebas didistribusikan** (apa adanya/tanpa modifikasi). **Setiap perubahan (modifikasi) memerlukan persetujuan tertulis dari pemilik** (Prihadi — prihadi.r@gmail.com). Ketentuan lengkap ada di berkas `LICENSE`.
+Modul dirilis dengan **lisensi khusus** — **gratis digunakan untuk keperluan non-komersial** dan boleh didistribusikan apa adanya. **Penggunaan komersial dan setiap modifikasi memerlukan izin tertulis dari pemilik** (Prihadi — prihadi.r@gmail.com). Ketentuan lengkap ada di berkas `LICENSE`.

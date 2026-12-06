@@ -1,35 +1,39 @@
-DARASH CHURCH MANAGEMENT — CUSTOM LICENSE
-Free to use and free to distribute. Any modification requires the owner's approval.
+DARASH CHURCH MANAGEMENT — LICENSE
+Free for non-commercial use. Commercial use and modification require the owner's written permission.
 
 Copyright (c) 2026 Prihadi <prihadi.r@gmail.com>
 
 All rights are reserved except for the permissions expressly granted below.
 
 --------------------------------------------------------------------------------
-1. FREE USE
+1. FREE USE (NON-COMMERCIAL)
 --------------------------------------------------------------------------------
-You may use this software, in whole or in part, for any purpose — personal,
-church, non-profit, educational or commercial — free of charge and without
-registration.
+You may use this software, in whole or in part, free of charge and without
+registration, for personal, church, ministry, non-profit, charitable,
+educational and other non-commercial purposes.
 
 --------------------------------------------------------------------------------
-2. FREE DISTRIBUTION (UNMODIFIED COPIES)
+2. COMMERCIAL USE REQUIRES PRIOR WRITTEN PERMISSION
 --------------------------------------------------------------------------------
-You may copy and distribute verbatim, unmodified copies of this software,
-free of charge, provided that:
+"Commercial use" includes, without limitation:
 
-  (a) this LICENSE file and the copyright notice above are included in full;
-  (b) the software is not presented as an official release, endorsement or
-      certification by the owner;
-  (c) no fee is charged for the software itself (reasonable charges for media
-      or hosting are allowed).
+  (a) offering the software, or a service substantially based on it, for a fee;
+  (b) bundling or embedding the software in a product or service that is sold,
+      licensed, rented or otherwise monetised;
+  (c) use by a for-profit organisation in its revenue-generating operations;
+  (d) paid implementation, hosting, support, resale or managed service built on
+      the software by third parties.
+
+You may NOT make commercial use of this software without the prior written
+permission of the owner. Requests for commercial use are welcome at
+prihadi.r@gmail.com and are granted by separate written agreement.
 
 --------------------------------------------------------------------------------
-3. MODIFICATIONS REQUIRE PRIOR WRITTEN APPROVAL
+3. MODIFICATION REQUIRES PRIOR WRITTEN PERMISSION
 --------------------------------------------------------------------------------
 You may NOT modify, adapt, translate, extend, refactor, or create derivative
 works of this software — and you may NOT distribute, publish or deploy any
-modified version — without the prior written approval of the owner
+modified version — without the prior written permission of the owner
 (Prihadi, prihadi.r@gmail.com).
 
 If approval is granted, the modified version must:
@@ -39,18 +43,30 @@ If approval is granted, the modified version must:
   (b) keep this LICENSE file and the copyright notice;
   (c) reference the written approval obtained from the owner.
 
-Requests for approval, bug reports and suggestions are welcome at
-prihadi.r@gmail.com.
+--------------------------------------------------------------------------------
+4. DISTRIBUTION OF UNMODIFIED COPIES
+--------------------------------------------------------------------------------
+You may copy and distribute verbatim, unmodified copies of this software free
+of charge for non-commercial use, provided that:
+
+  (a) this LICENSE file and the copyright notice above are included in full;
+  (b) the software is not presented as an official release, endorsement or
+      certification by the owner;
+  (c) no fee is charged for the software itself (reasonable charges for media
+      or hosting are allowed).
+
+Distribution of unmodified copies for commercial purposes requires the prior
+written permission of the owner under section 2.
 
 --------------------------------------------------------------------------------
-4. NO TRADEMARK OR NAMING RIGHTS
+5. NO TRADEMARK OR NAMING RIGHTS
 --------------------------------------------------------------------------------
 This license does not grant any right to use the name "Darash", its logos or
 its authors' names to promote, endorse or name derived products, except with
 prior written permission from the owner.
 
 --------------------------------------------------------------------------------
-5. NO WARRANTY
+6. NO WARRANTY
 --------------------------------------------------------------------------------
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
@@ -58,7 +74,7 @@ FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. THE ENTIRE RISK AS TO
 THE QUALITY AND PERFORMANCE OF THE SOFTWARE IS WITH YOU.
 
 --------------------------------------------------------------------------------
-6. LIMITATION OF LIABILITY
+7. LIMITATION OF LIABILITY
 --------------------------------------------------------------------------------
 IN NO EVENT SHALL THE AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
 DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
@@ -66,7 +82,7 @@ OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
 OR OTHER DEALINGS IN THE SOFTWARE.
 
 --------------------------------------------------------------------------------
-7. TERMINATION
+8. TERMINATION
 --------------------------------------------------------------------------------
 Any use, distribution or modification that violates these terms automatically
 terminates the permissions granted by this license. On termination you must
@@ -74,9 +90,10 @@ stop using the software and destroy all copies in your possession, unless the
 owner confirms otherwise in writing.
 
 --------------------------------------------------------------------------------
-8. ACCEPTANCE
+9. ACCEPTANCE
 --------------------------------------------------------------------------------
 By using, copying or distributing this software, you accept all of the terms
 above.
 
-For questions about this license, contact: Prihadi <prihadi.r@gmail.com>
+Questions about commercial use, modification or approval:
+Prihadi <prihadi.r@gmail.com>

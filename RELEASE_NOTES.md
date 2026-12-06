@@ -80,8 +80,10 @@ baptisan via XML-RPC, backup 2,3 MB + filestore 3,2 MB, dan restore penuh
 
 ## Lisensi
 
-Gratis digunakan dan didistribusikan tanpa modifikasi. Modifikasi memerlukan
-persetujuan tertulis pemilik. Lihat [LICENSE](LICENSE).
+Gratis digunakan untuk keperluan **non-komersial** (gereja, pelayanan,
+non-profit, pendidikan) dan boleh didistribusikan apa adanya. **Penggunaan
+komersial dan setiap modifikasi memerlukan izin tertulis pemilik.**
+Lihat [LICENSE](LICENSE).
 
 ---
 

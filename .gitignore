@@ -21,3 +21,6 @@ __pycache__/
 .vscode/
 .idea/
 *.swp
+
+# Internal task breakdown (not part of the published release repo)
+TASK-FLUTTER-CONTROLLER.md

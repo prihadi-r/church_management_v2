@@ -9,7 +9,6 @@
 | [../CHANGELOG.md](../CHANGELOG.md) | Semua | Riwayat rilis dan catatan build terkompilasi |
 | [task.md](task.md) | Pengembang | Scope, acceptance criteria, backlog |
 | [progress.md](progress.md) | Pengembang | Log pekerjaan dan bukti verifikasi |
-| [TASK-FLUTTER-CONTROLLER.md](TASK-FLUTTER-CONTROLLER.md) | Pengembang mobile | Breakdown endpoint API untuk aplikasi Flutter |
 
 ## Konteks rilis v2
 

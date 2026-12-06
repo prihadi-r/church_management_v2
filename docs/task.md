@@ -61,7 +61,6 @@ Church Management, using **master-data models instead of selection fields** and
 mission master data, trips, missionaries, support and dashboard metrics — authenticated
 with Odoo API keys, authorized through the standard Odoo ACLs.
 
-Source breakdown: [TASK-FLUTTER-CONTROLLER.md](TASK-FLUTTER-CONTROLLER.md).
 
 ### Scope & tasks
 

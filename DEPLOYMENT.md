@@ -170,8 +170,9 @@ Log lengkap: `docker compose logs --tail=200 web`.
 
 ## 11. Lisensi & dukungan
 
-Darash gratis digunakan dan didistribusikan (salinan tidak dimodifikasi).
-Modifikasi memerlukan persetujuan tertulis pemilik. Lihat [LICENSE](LICENSE).
+Darash gratis digunakan untuk keperluan **non-komersial** dan boleh
+didistribusikan apa adanya. **Penggunaan komersial dan setiap modifikasi
+memerlukan izin tertulis pemilik.** Lihat [LICENSE](LICENSE).
 
 - Pemilik: Prihadi — prihadi.r@gmail.com
 - Kode sumber & issue: https://github.com/prihadi-r/church_management

@@ -16,7 +16,7 @@ intentionally **not** committed here.
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Release](https://img.shields.io/badge/Release-2.3.0-success?style=for-the-badge)
-![License](https://img.shields.io/badge/License-Custom%20%C2%B7%20Changes%20need%20approval-orange?style=for-the-badge)
+![License](https://img.shields.io/badge/License-Custom%20%C2%B7%20Commercial%20%26%20changes%20need%20approval-orange?style=for-the-badge)
 
 ---
 
@@ -216,7 +216,6 @@ Pasang backup harian via cron:
 | [CHANGELOG.md](CHANGELOG.md) | Riwayat rilis & catatan build terkompilasi |
 | [docs/task.md](docs/task.md) | Scope, acceptance criteria, backlog |
 | [docs/progress.md](docs/progress.md) | Log pekerjaan & bukti verifikasi pengembangan |
-| [docs/TASK-FLUTTER-CONTROLLER.md](docs/TASK-FLUTTER-CONTROLLER.md) | Breakdown API untuk aplikasi Flutter |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Panduan kontribusi |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Kode etik komunitas |
 
@@ -269,6 +268,7 @@ Church Management
 
 ## 📄 Lisensi
 
-**Custom license** — gratis digunakan dan didistribusikan (salinan tidak
-dimodifikasi). **Modifikasi memerlukan persetujuan tertulis pemilik.**
-Lihat [LICENSE](LICENSE).
+**Custom license** — gratis digunakan untuk keperluan **non-komersial**
+(pribadi, gereja, pelayanan, non-profit, pendidikan) dan boleh didistribusikan
+apa adanya. **Penggunaan komersial dan setiap modifikasi memerlukan izin
+tertulis pemilik.** Lihat [LICENSE](LICENSE).
