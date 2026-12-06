@@ -1,0 +1,48 @@
+name: Release
+
+# Manual release: builds the deployment bundle from this repository and
+# publishes it as a GitHub Release. The production image (650 MB) is uploaded
+# separately; it is not stored in Git.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to release, e.g. v2.3.0 (must already exist)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Build deployment bundle
+        run: |
+          set -euo pipefail
+          version="${{ inputs.tag }}"
+          version="${version#v}"
+          name="darash-church-management-${version}"
+          mkdir -p "dist/${name}"
+          cp -r README.md DEPLOYMENT.md CHANGELOG.md LICENSE \
+                CONTRIBUTING.md CODE_OF_CONDUCT.md \
+                docker-compose.yml .env.example Makefile \
+                scripts config docs screenshots "dist/${name}/"
+          tar -czf "dist/${name}-deploy.tar.gz" -C dist "${name}"
+          ( cd dist && sha256sum "${name}-deploy.tar.gz" > SHA256SUMS )
+          echo "ASSET=dist/${name}-deploy.tar.gz" >> "${GITHUB_ENV}"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ inputs.tag }}" \
+            --title "Darash Church Management ${{ inputs.tag }}" \
+            --notes-file RELEASE_NOTES.md \
+            "${ASSET}" dist/SHA256SUMS

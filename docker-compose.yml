@@ -1,0 +1,61 @@
+# =============================================================================
+#  Darash - Church Management 2.3.0  |  Docker Compose (production)
+#
+#  Two services:
+#    db  : PostgreSQL 16, internal network only, persistent volume
+#    web : Darash / Odoo 18 image, compiled module, publishes HTTP_PORT
+#
+#  Quick start (see README.md):
+#      ./scripts/setup.sh && ./scripts/init.sh
+# =============================================================================
+
+name: darash
+
+services:
+  db:
+    image: postgres:16
+    container_name: darash_db
+    environment:
+      POSTGRES_DB: ${DB_NAME:-darash}
+      POSTGRES_USER: ${DB_USER:-odoo}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required - run scripts/setup.sh}
+    volumes:
+      - darash-db:/var/lib/postgresql/data
+    # The database is intentionally not published to the host: only the web
+    # container can reach it.
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-odoo} -d ${DB_NAME:-darash}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  web:
+    image: ${DARASH_IMAGE:-darash/church-management:2.3.0}
+    container_name: darash_web
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+    ports:
+      - "${HTTP_PORT:-8069}:8069"
+    volumes:
+      - darash-filestore:/var/lib/odoo
+      - ./backups:/mnt/darash/backups
+    restart: unless-stopped
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:8069/web/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      start_period: 90s
+      retries: 5
+
+volumes:
+  darash-db:
+  darash-filestore:

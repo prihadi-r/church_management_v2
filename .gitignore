@@ -1,0 +1,23 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+backups/
+
+# Build artefacts (image tar is distributed outside Git)
+dist/
+*.tar
+*.tar.gz
+
+# Python is intentionally absent from this repository. The rules below are a
+# safety net so a source file can never be committed by accident.
+*.py
+*.pyc
+__pycache__/
+.venv/
+
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
