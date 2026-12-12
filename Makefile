@@ -1,5 +1,5 @@
 # =============================================================================
-#  Darash - Church Management 2.3.0  |  operator shortcuts
+#  Darash - Church Management 2.4.0  |  operator shortcuts
 #  Run 'make' to see the available targets.
 # =============================================================================
 SHELL := /bin/bash

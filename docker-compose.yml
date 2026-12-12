@@ -1,5 +1,5 @@
 # =============================================================================
-#  Darash - Church Management 2.3.0  |  Docker Compose (production)
+#  Darash - Church Management 2.4.0  |  Docker Compose (production)
 #
 #  Two services:
 #    db  : PostgreSQL 16, internal network only, persistent volume
@@ -32,7 +32,7 @@ services:
       start_period: 20s
 
   web:
-    image: ${DARASH_IMAGE:-darash/church-management:2.3.0}
+    image: ${DARASH_IMAGE:-darash/church-management:2.4.0}
     container_name: darash_web
     depends_on:
       db:

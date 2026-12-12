@@ -1,8 +1,3 @@
-> **Catatan rilis v2:** panduan ini menjelaskan penggunaan fitur di antarmuka
-> Darash. Instalasi produksi dijelaskan di **[DEPLOYMENT.md](../DEPLOYMENT.md)**.
-
----
-
 # ⛪ Darash — Panduan Penggunaan (User Guide)
 
 > Modul manajemen gereja pada Odoo 18. Dokumen ini menjelaskan fungsi setiap menu, layar yang tersedia, dan cara pengisian data. Disusun untuk bahan presentasi di gamma.app.
@@ -28,6 +23,7 @@
 ```
 Church Management
 ├── Dashboard (halaman utama — papan grafik)
+├── Congregations (daftar jemaat — membuka res.partner)
 ├── Master Data
 │   ├── Member Types
 │   ├── Care Cells
@@ -412,6 +408,58 @@ Modul menambah kolom gereja pada layar **Contacts** (Kontak) standar Odoo.
 2. Isi **Church Member Type** dan **Care Cell**.
 3. Jika tipe = *Musisi*, pilih **Musician Role**.
 4. **Save**.
+
+### 7.1 Menu Congregations (Daftar Jemaat)
+
+Menu **Church Management → Congregations** membuka model `res.partner` (Kontak) dengan
+tampilan daftar yang disesuaikan untuk gereja — bukan daftar kontak generik.
+
+**Kolom daftar:** Nama, **Member Type**, **Care Cell**, Telepon, Email, Kota.
+Kolom **Pastor**, **Musician**, dan **Company** tersedia lewat ikon ⚙ (opsional, default disembunyikan).
+
+**Filter & grup:**
+- **Congregation** (aktif otomatis saat menu dibuka) — hanya kontak yang punya *Member Type*.
+- **Pastors** — kontak dengan tipe anggota *Pastur*.
+- **Musicians** — kontak yang ditandai musisi.
+- **Group By → Member Type** atau **Care Cell** — mengelompokkan jemaat per tipe / per komsel.
+
+> Catatan: filter **Congregation** aktif secara default sehingga yang tampil hanya jemaat
+> terdaftar. Klik chip filter itu untuk melepasnya bila ingin melihat **semua** kontak
+> (termasuk agency, misionaris, dan kontak non-jemaat).
+
+**Membuka & mengubah data:** klik satu baris → terbuka **form kontak standar** Odoo, lengkap
+dengan kolom gereja dan tab **Kegiatan Gereja** (lihat 7.2). Tombol **New** membuat kontak baru
+langsung dari menu ini.
+
+### 7.2 Tab "Kegiatan Gereja" pada Form Kontak
+
+Setiap form kontak memiliki tab **Kegiatan Gereja** berisi ringkasan **kegiatan apa saja yang
+diikuti** oleh orang tersebut. Semua bersifat **hanya-baca** (data diambil dari modul terkait,
+tidak diisi manual di sini).
+
+| Sub-tab | Isi | Sumber data |
+|---|---|---|
+| **Komsel** | Komsel utama + keanggotaan (peran, tanggal gabung) | Care Cell Attendees |
+| **Misi** | Trip misi yang diikuti (peran, tanggal daftar, status konfirmasi) | Mission Participants |
+| **Sekolah Minggu** | Sebagai **Siswa** (kode, kelas, status, tingkat kehadiran) dan sebagai **Guru** (sejak tanggal, jumlah kelas) | Sunday School Students / Teachers |
+| **Ibadah & Event** | Penugasan petugas ibadah (event + peran) | Event Rosters |
+| **Musisi** | Jadwal pelayanan musik (tanggal, peran, jam mulai/selesai) | Musician Schedule |
+| **Sakramen** | Baptis (jenis, tanggal, pendeta, status) dan Pernikahan (sebagai mempelai pria/wanita) | Baptism / Marriage Registrations |
+| **Doa** | Permohonan doa yang diajukan (judul, status, tanggal dibuat) | Pray Requests |
+
+**Tombol ringkas di header form** (muncul hanya jika ada datanya):
+
+| Tombol | Membuka |
+|---|---|
+| **Komsel** | Daftar keanggotaan komsel kontak ini |
+| **Misi** | Daftar kepesertaan trip misi |
+| **Sekolah Minggu** | Daftar record siswa sekolah minggu |
+| **Petugas Ibadah** | Daftar penugasan roster |
+| **Jadwal Musisi** | Daftar jadwal pelayanan musik |
+
+> Catatan: tab dan tombol ini hanya tampil untuk pengguna yang tergabung dalam grup
+> **Church Management** (Read Only / Write Only / Full Access). Bila tidak terlihat,
+> minta administrator menambahkan grup tersebut pada user Anda.
 
 ---
 

@@ -15,12 +15,12 @@ intentionally **not** committed here.
 ![Odoo](https://img.shields.io/badge/Odoo-18.0-714B67?style=for-the-badge&logo=odoo&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Release](https://img.shields.io/badge/Release-2.3.0-success?style=for-the-badge)
+![Release](https://img.shields.io/badge/Release-2.4.0-success?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-Custom%20%C2%B7%20Commercial%20%26%20changes%20need%20approval-orange?style=for-the-badge)
 
 ---
 
-## 🚀 Rilis 2.3.0 — image terkompilasi
+## 🚀 Rilis 2.4.0 — image terkompilasi
 
 Rilis produksi dikirim sebagai image Docker multi-stage:
 
@@ -31,12 +31,17 @@ Rilis produksi dikirim sebagai image Docker multi-stage:
 - berjalan sebagai user non-root, healthcheck `/web/health`;
 - PostgreSQL tidak diekspos ke host, database manager dimatikan.
 
+**Baru di 2.4.0:** menu **Congregations** (daftar jemaat dengan filter & group-by
+khusus gereja) dan tab **Kegiatan Gereja** pada form kontak — ringkasan komsel,
+misi, sekolah minggu, roster ibadah, jadwal musisi, sakramen, dan doa dalam satu
+tempat, plus lima smart button berisi jumlah.
+
 Instalasi tiga langkah:
 
 ```bash
-docker load -i darash-church-management-2.3.0.tar.gz
-tar xzf darash-church-management-2.3.0-deploy.tar.gz
-cd darash-church-management-2.3.0 && ./scripts/setup.sh && ./scripts/init.sh
+docker load -i darash-church-management-2.4.0.tar.gz
+tar xzf darash-church-management-2.4.0-deploy.tar.gz
+cd darash-church-management-2.4.0 && ./scripts/setup.sh && ./scripts/init.sh
 ```
 
 Panduan lengkap: **[DEPLOYMENT.md](DEPLOYMENT.md)**.
@@ -69,6 +74,14 @@ Panduan lengkap: **[DEPLOYMENT.md](DEPLOYMENT.md)**.
 - Personal per pengguna: ubah layout, lipat kotak, tambah dashlet sendiri.
 
 ### 🧑‍🤝‍🧑 Jemaat & master data
+- **Congregations** — menu khusus (`Church Management → Congregations`) yang membuka
+  `res.partner` dengan daftar bergaya gereja (tipe anggota, komsel, telepon, email,
+  kota), filter **Congregation / Pastors / Musicians**, dan group-by **Member Type /
+  Care Cell**. Filter *Congregation* aktif otomatis; dilepas untuk melihat semua kontak.
+- **Tab Kegiatan Gereja** di setiap form kontak — ringkasan hanya-baca atas apa yang
+  diikuti jemaat: keanggotaan komsel, trip misi, sekolah minggu (siswa & guru), roster
+  ibadah, jadwal musisi, baptis/pernikahan, dan permohonan doa, plus **lima smart
+  button** berisi jumlah di header form.
 - **Tipe anggota** (Simpatisan, Jemaat Tetap, Musisi, Pastur, …).
 - **Komsel** (care cell) dengan peserta dan sesi.
 - **Tipe persembahan**, **tipe sakramen**, **peran ibadah**, **peran musisi**.
@@ -158,10 +171,10 @@ Ringkas:
 
 ```bash
 # 1. muat image rilis
-docker load -i darash-church-management-2.3.0.tar.gz
+docker load -i darash-church-management-2.4.0.tar.gz
 
 # 2. ekstrak paket deployment
-tar xzf darash-church-management-2.3.0-deploy.tar.gz
+tar xzf darash-church-management-2.4.0-deploy.tar.gz
 cd darash-church-management-2.3.0
 
 # 3. siapkan .env (password acak) + mulai container

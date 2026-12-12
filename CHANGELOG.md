@@ -3,6 +3,35 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 Rilis dikirim sebagai image Docker; nomor versi mengikuti modul Odoo.
 
+## [2.4.0] — 2026-12-12 (production release)
+
+### Added
+- **Menu Congregations** (`Church Management → Congregations`) membuka
+  `res.partner` dengan list view bergaya gereja: tipe anggota, komsel, telepon,
+  email, kota (kolom Pastor/Musician/Company opsional). Filter **Congregation /
+  Pastors / Musicians** dan group-by **Member Type / Care Cell**; filter
+  *Congregation* aktif otomatis dan bisa dilepas untuk menampilkan semua kontak.
+- **Tab "Kegiatan Gereja"** pada form kontak: 7 sub-tab hanya-baca (Komsel, Misi,
+  Sekolah Minggu sebagai siswa & guru, Ibadah & Event, Musisi, Sakramen, Doa)
+  yang menarik data dari relasi yang sudah ada — **tanpa tabel baru**.
+- **Lima smart button** di header form kontak (Komsel, Misi, Sekolah Minggu,
+  Petugas Ibadah, Jadwal Musisi) dengan jumlah dan daftar terfilter. Tombol hanya
+  muncul bila ada data dan hanya untuk grup Church Management.
+- Dokumentasi: **README** (menu & tab) dan **USER_GUIDE 7.1–7.2** (cara pakai,
+  tabel isi sub-tab, catatan grup akses).
+
+### Changed
+- Versi modul `18.0.2.4.0`; image dibangun ulang dengan Cython 3.0.11
+  (62 modul Python → `.so`, tanpa `.py`/`.pyc`).
+- `docs/USER_GUIDE.md` disinkronkan dengan sumber; panduan deployment mengacu
+  image `2.4.0`.
+
+### Upgrade
+- Tidak ada perubahan skema database. Ganti image lalu jalankan
+  `./scripts/upgrade.sh` (menjalankan `odoo -u church_management`) agar view,
+  menu, dan label baru termuat.
+
+
 ## [2.3.0] — 2026-12-06 (production release)
 
 ### Added

@@ -1,52 +1,93 @@
-# Darash Church Management — v2.3.0
+# Darash Church Management — v2.4.0
 
-Rilis produksi pertama dari kanal **v2**: Darash dikirim sebagai **image Docker
-terkompilasi** untuk Odoo 18, tanpa source Python dan tanpa `.pyc` di dalam
-image.
+Rilis **kedua** dari kanal v2: Darash dikirim sebagai **image Docker
+terkompilasi** untuk Odoo 18 — tanpa source Python dan tanpa `.pyc` di dalam
+image. Fokus rilis ini adalah **keterlihatan kegiatan jemaat** di dalam aplikasi.
 
 ## Yang baru di rilis ini
 
-- **Build terkompilasi (Cython 3.0.11).** 62 modul Python Darash menjadi native
+### 🧑‍🤝‍🧑 Menu Congregations
+Menu baru `Church Management → Congregations` membuka `res.partner` dengan
+daftar yang dirancang untuk gereja:
+
+- kolom **Nama, Tipe Anggota, Komsel, Telepon, Email, Kota**
+  (kolom Pastor / Musician / Company opsional);
+- filter cepat **Congregation**, **Pastors**, **Musicians**;
+- group-by **Member Type** dan **Care Cell**;
+- filter *Congregation* aktif otomatis sehingga yang tampil hanya jemaat
+  terdaftar — chip filter dilepas untuk melihat seluruh kontak.
+
+### 🗂️ Tab "Kegiatan Gereja" pada form kontak
+Setiap kontak kini punya tab hanya-baca berisi **kegiatan apa saja yang
+diikuti**, ditarik dari relasi yang sudah ada (**tanpa tabel baru**):
+
+| Sub-tab | Isi |
+|---|---|
+| Komsel | komsel utama + keanggotaan (peran, tanggal gabung) |
+| Misi | trip misi yang diikuti (peran, tanggal, konfirmasi) |
+| Sekolah Minggu | sebagai siswa (kelas, status, tingkat kehadiran) dan guru |
+| Ibadah & Event | penugasan petugas (event + peran) |
+| Musisi | jadwal pelayanan (tanggal, peran, jam) |
+| Sakramen | baptis dan pernikahan (sebagai mempelai pria/wanita) |
+| Doa | permohonan doa yang diajukan |
+
+Ditambah **lima smart button** di header form (Komsel, Misi, Sekolah Minggu,
+Petugas Ibadah, Jadwal Musisi) yang menampilkan jumlah dan membuka daftar
+terfilter. Tab dan tombol hanya tampil untuk grup **Church Management**.
+
+### 📚 Dokumentasi
+README (fitur & struktur menu) dan **USER_GUIDE bab 7.1–7.2** diperbarui;
+`docs/USER_GUIDE.md` di paket ini sudah versi terbaru.
+
+## Build
+
+- **Cython 3.0.11** mengompilasi **62 modul Python** Darash menjadi native
   extension `.so` (`linux/amd64`, CPython 3.12).
-- **Image multi-stage** `odoo:18` + PostgreSQL 16, berjalan sebagai user
-  non-root, healthcheck `/web/health`, database tidak dipublikasikan ke host,
-  database manager dimatikan.
-- **Tooling deployment:** `setup.sh`, `init.sh`, `backup.sh`, `restore.sh`,
-  `upgrade.sh`, `healthcheck.sh`, `verify-image.sh`, Makefile.
-- **Rilis bersih dari data contoh.** Master data tetap (14 tipe anggota,
-  10 tipe persembahan, 5 tipe sakramen, 7 peran musisi, 6 bidang/tipe misi,
-  7 status komsel, 5 level kelas). Image demo tersedia terpisah untuk sales.
-- **Administrator otomatis** mendapat grup *Church Management → Full Access*
-  saat `init.sh` dijalankan.
-- **Mobile API** — kalender, dashboard misi, master data misi, trip,
-  misionaris, agency, dan dukungan misi dengan autentikasi API key.
-- **Modul fitur:** jemaat & komsel, jadwal ibadah & musisi, baptisan &
-  pernikahan dengan alur persetujuan, sekolah minggu + absensi, misi, berita
-  RSS, kalender publik, form doa.
+- Image multi-stage `odoo:18` + PostgreSQL 16, user non-root, healthcheck
+  `/web/health`, database tidak dipublikasikan ke host, database manager mati.
+- Tidak ada `.py` modul dan tidak ada `.pyc` di dalam image
+  (`PYTHONDONTWRITEBYTECODE=1`).
 
 ## Isi aset rilis
 
 | Aset | Isi |
 |------|-----|
-| `darash-church-management-2.3.0.tar.gz` | Image produksi (2,96 GB, terkompresi 650 MB) — `docker load` |
-| `darash-church-management-2.3.0-deploy.tar.gz` | `docker-compose.yml`, `.env.example`, Makefile, `scripts/`, `config/`, dokumentasi, screenshot |
+| `darash-church-management-2.4.0.tar.gz` | Image produksi (±2,9 GB, terkompresi ±650 MB) — `docker load` |
+| `darash-church-management-2.4.0-deploy.tar.gz` | `docker-compose.yml`, `.env.example`, Makefile, `scripts/`, `config/`, dokumentasi, screenshot |
 | `SHA256SUMS` | Checksum kedua aset |
 
-Setelah mengunduh, verifikasi dengan `sha256sum -c SHA256SUMS` sebelum
-`docker load`.
+Verifikasi dengan `sha256sum -c SHA256SUMS` sebelum `docker load`.
 
-## Instalasi
+## Instalasi baru
 
 ```bash
-docker load -i darash-church-management-2.3.0.tar.gz
-tar xzf darash-church-management-2.3.0-deploy.tar.gz
-cd darash-church-management-2.3.0
+docker load -i darash-church-management-2.4.0.tar.gz
+tar xzf darash-church-management-2.4.0-deploy.tar.gz
+cd darash-church-management-2.4.0
 ./scripts/setup.sh   # .env + password acak, start container
 ./scripts/init.sh    # database, modul, akun admin
 ```
 
 Buka `http://<server>:8069`, login dengan kredensial yang dicetak `init.sh`,
 lalu ganti password. Pasang TLS reverse proxy sebelum membuka akses publik.
+
+## Upgrade dari 2.3.0
+
+Tidak ada perubahan skema database, tetapi **view, menu, dan label baru** harus
+dimuat ulang:
+
+```bash
+docker load -i darash-church-management-2.4.0.tar.gz
+tar xzf darash-church-management-2.4.0-deploy.tar.gz
+cd darash-church-management-2.4.0      # timpa compose/Makefile lama
+./scripts/setup.sh                     # .env lama dipertahankan bila ada
+./scripts/upgrade.sh                   # odoo -u church_management
+./scripts/healthcheck.sh
+```
+
+Setelah upgrade, menu **Congregations** muncul di bawah *Church Management* dan
+tab **Kegiatan Gereja** muncul pada form kontak (untuk user bergrup Church
+Management).
 
 ## Verifikasi
 
@@ -57,11 +98,6 @@ lalu ganti password. Pasang TLS reverse proxy sebelum membuka akses publik.
 # .so modules:                  62
 # PASS: compiled release, no Python source, no bytecode
 ```
-
-Uji yang sudah dilakukan pada build ini: instalasi database bersih
-(`church_management` → `installed`), health `pass`, halaman publik 200, CRUD
-baptisan via XML-RPC, backup 2,3 MB + filestore 3,2 MB, dan restore penuh
-(record kembali, 434 file filestore pulih).
 
 ## Kompatibilitas
 
@@ -75,8 +111,7 @@ baptisan via XML-RPC, backup 2,3 MB + filestore 3,2 MB, dan restore penuh
 - Script migrasi `.py` tidak disertakan; upgrade memakai `odoo -u`.
 - Aplikasi Flutter belum disertakan — yang tersedia adalah API-nya.
 - Tema homepage publik (`church_theme`) adalah modul terpisah.
-- Kartu kanban baptisan/pernikahan masih menempelkan tanggal dan nama
-  (perbaikan UI dijadwalkan).
+- Kartu kanban baptisan/pernikahan masih menempelkan tanggal dan nama.
 
 ## Lisensi
 

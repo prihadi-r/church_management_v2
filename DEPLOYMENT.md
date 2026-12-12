@@ -1,4 +1,4 @@
-# Darash - Church Management 2.3.0
+# Darash - Church Management 2.4.0
 
 **Sistem manajemen gereja untuk Odoo 18.** Rilis produksi ini dikirim sebagai
 image Docker yang sudah dikompilasi: tidak ada file Python sumber dan tidak ada
@@ -34,7 +34,7 @@ file `.pyc` di dalam image.
 
 ```bash
 # 1. Muat image (jika belum ada di server)
-docker load -i darash-church-management-2.3.0.tar.gz
+docker load -i darash-church-management-2.4.0.tar.gz
 
 # 2. Siapkan .env + nyalakan container
 ./scripts/setup.sh

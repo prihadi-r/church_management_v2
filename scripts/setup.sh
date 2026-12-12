@@ -48,7 +48,7 @@ set -a
 . ./.env
 set +a
 
-image="${DARASH_IMAGE:-darash/church-management:2.3.0}"
+image="${DARASH_IMAGE:-darash/church-management:2.4.0}"
 if ! docker image inspect "${image}" >/dev/null 2>&1; then
     tarball="$(ls -1 darash-church-management-*.tar.gz 2>/dev/null | head -n 1 || true)"
     if [[ -n "${tarball}" ]]; then

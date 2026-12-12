@@ -5,6 +5,41 @@ Task breakdown lives in [task.md](task.md).
 
 ---
 
+## 2026-12-12 — v2.4.0 released (Congregations & contact activity)
+
+### Modul (repo sumber `church_management`)
+
+- `models/res_partner_inherit.py`: 10 field `One2many` hanya-baca + 7 field
+  hitungan (`compute`) untuk komsel, misi, sekolah minggu (siswa/guru), roster
+  ibadah, jadwal musisi, sakramen, dan permohonan doa — tanpa tabel baru.
+- `views/church_inherited_views.xml`: tab **Kegiatan Gereja** (7 sub-tab) dan
+  lima smart button, dibatasi grup Church Management.
+- `views/church_congregation_views.xml` (baru): menu **Congregations**, list
+  view jemaat, filter *Congregation/Pastors/Musicians*, group-by *Member
+  Type/Care Cell* dengan filter default aktif.
+- `__manifest__.py`: version `2.3.0` → `2.4.0`; view baru didaftarkan.
+- README (fitur + struktur menu + version history) dan USER_GUIDE (bab 7.1–7.2).
+
+### Verifikasi di instance uji
+
+- Instalasi bersih pada database baru: modul `installed`, form kontak memuat
+  7 sub-tab + 5 tombol untuk user bergrup, dan tidak ada error ACL untuk user
+  tanpa grup gereja.
+- Hitungan field cocok dengan `search_count` manual per model.
+- Menu tampil pada urutan 7 (setelah Dashboard, sebelum Master Data); action
+  memakai list view khusus dan filter default `search_default_is_congregation`.
+
+### Rilis v2
+
+- Image dibangun ulang dengan Cython 3.0.11 (62 modul → `.so`), sumber
+  transaksional tetap di-strip dari manifest, `migrations/` tidak disertakan.
+- Paket deploy, `CHANGELOG`, `RELEASE_NOTES`, `DEPLOYMENT`, compose, dan
+  `scripts/setup.sh` mengacu versi `2.4.0`.
+- Tidak ada perubahan skema; upgrade memakai `./scripts/upgrade.sh`
+  (`odoo -u church_management`).
+
+---
+
 ## 2026-11-21 — v2.3.0 released
 
 - `__manifest__.py`: version bumped `2.2.0` → `2.3.0` so the Odoo module reports the
